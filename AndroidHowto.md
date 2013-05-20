@@ -1,0 +1,95 @@
+See http://trac.osgeo.org/gdal/wiki/BuildingForAndroid for basic instructions
+
+Versions known to work:
+* GDAL 1.10 release (tags/1.10.0)
+* Android NDK v7c
+
+#download stuff and patch guess config
+git clone https://github.com/OSGeo/gdal.git
+git checkout tags/1.10.0
+cd gdal
+rm config.sub config.guess
+wget http://git.savannah.gnu.org/cgit/config.git/plain/config.sub
+wget http://git.savannah.gnu.org/cgit/config.git/plain/config.guess
+
+# set environment. you need to have toolchain created beforehadn
+export PATH=/Users/jaak/android-8-toolchain/bin:$PATH
+export NDK_ROOT=/Users/jaak/dev/android-ndk-r7b
+
+# build gdal. Note that gif driver did not work, so it is excluded
+CFLAGS="-mthumb" CXXFLAGS="-mthumb" LIBS="-lsupc++ -lstdc++"  ./configure --host=arm-linux-androideabi --prefix=/Users/jaak/git/gdal/gdal/external/gdal --without-gif --with-threads --with-ogr  --with-geos --with-libz=internal
+
+for multithread support edit port/cpl_config.h . Needed even if you had --with-threads above
+     /* #undef CPL_MULTIPROC_PTHREAD */
+     #define CPL_MULTIPROC_PTHREAD 1
+
+# following takes some time, could be an hour
+make
+make install
+#-> library is in external/gdal now
+#make lib-target
+#make install-lib
+
+#generate swig bindings and wrappers
+
+# 1. patch typemaps_java.i as in this repo, version 0.9 tag.
+
+# 2. build swig wrappers (we use .cpp versions only)
+cd swig
+make
+cd java
+make
+cd ../..
+
+# copy and build libraries in Android NDK project
+
+cd /Users/jaak/Documents/workspace_mapsdk/play_Android_Samples1/jni
+# copy library bin and wrappers:
+cp /Users/jaak/git/gdal/gdal/external/gdal/lib/libgdal.a ./
+cp /Users/jaak/git/gdal/gdal/external/gdal/include gdal/include
+
+#copy wrappers
+cp /Users/jaak/git/gdal/gdal/swig/java/*_wrap.cpp ./
+cp /Users/jaak/git/gdal/gdal/swig/java/gdalconst_wrap.c ./
+
+# copy headers
+cp -r /Users/jaak/git/gdal/gdal/swig/java/org ../jniwrap/
+
+# make Android.mk file:
+LOCAL_PATH := $(call my-dir)
+
+include $(CLEAR_VARS)
+LOCAL_MODULE := gdal
+LOCAL_EXPORT_C_INCLUDES := $(LOCAL_PATH)/gdal/include
+LOCAL_SRC_FILES := libgdal.a
+LOCAL_EXPORT_LDLIBS := -lz
+include $(PREBUILT_STATIC_LIBRARY)
+
+include $(CLEAR_VARS)
+LOCAL_MODULE := gdaljni
+LOCAL_SRC_FILES := gdal_wrap.cpp
+LOCAL_STATIC_LIBRARIES := gdal
+include $(BUILD_SHARED_LIBRARY)
+
+include $(CLEAR_VARS)
+LOCAL_MODULE := gdalconstjni
+LOCAL_SRC_FILES := gdalconst_wrap.c
+LOCAL_STATIC_LIBRARIES := gdal
+include $(BUILD_SHARED_LIBRARY)
+
+include $(CLEAR_VARS)
+LOCAL_MODULE := ogrjni
+LOCAL_SRC_FILES := ogr_wrap.cpp
+LOCAL_STATIC_LIBRARIES := gdal
+include $(BUILD_SHARED_LIBRARY)
+
+include $(CLEAR_VARS)
+LOCAL_MODULE := osrjni
+LOCAL_SRC_FILES := osr_wrap.cpp
+LOCAL_STATIC_LIBRARIES := gdal
+include $(BUILD_SHARED_LIBRARY)
+
+# build
+ndk-build
+
+# -> Result: .so files in NDK project libs/armeabi folder
