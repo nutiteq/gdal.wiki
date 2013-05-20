@@ -110,4 +110,4 @@ Build NDK part (while in project jni folder)
 ndk-build
 ```
 
-# -> Result: .so files in NDK project libs/armeabi folder
+Result: .so files in NDK project libs/armeabi folder
