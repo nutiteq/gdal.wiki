@@ -1,8 +1,8 @@
-
 ## Other platforms
 ### mips
 
-`$NDK_ROOT/build/tools/make-standalone-toolchain.sh --platform=android-9 --install-dir=/Users/jaak/dev/android-9-toolchain-mips --arch=mips --system=darwin-x86_64
+```
+$NDK_ROOT/build/tools/make-standalone-toolchain.sh --platform=android-9 --install-dir=/Users/jaak/dev/android-9-toolchain-mips --arch=mips --system=darwin-x86_64
 
 export PATH=/Users/jaak/dev/android-9-toolchain-mips/bin:$PATH
 
@@ -12,10 +12,11 @@ make clean
 make
 make install
 copy .a file to jni/mips
-`
+```
 
 ###  x86
-`$NDK_ROOT/build/tools/make-standalone-toolchain.sh --platform=android-9 --install-dir=/Users/jaak/dev/android-9-toolchain-x86 --arch=x86 --system=darwin-x86_64
+```
+$NDK_ROOT/build/tools/make-standalone-toolchain.sh --platform=android-9 --install-dir=/Users/jaak/dev/android-9-toolchain-x86 --arch=x86 --system=darwin-x86_64
 
 export PATH=/Users/jaak/dev/android-9-toolchain-x86/bin:$PATH
 
@@ -25,11 +26,12 @@ make clean
 make
 make install
 copy .a file to jni/x86
-`
+```
 
 ###  armeabi-v7a
 
-`$NDK_ROOT/build/tools/make-standalone-toolchain.sh --platform=android-8 --install-dir=/Users/jaak/dev/android-8-toolchain-arm --arch=arm --system=darwin-x86_64
+```
+$NDK_ROOT/build/tools/make-standalone-toolchain.sh --platform=android-8 --install-dir=/Users/jaak/dev/android-8-toolchain-arm --arch=arm --system=darwin-x86_64
 
 export PATH=/Users/jaak/dev/android-8-toolchain-arm/bin:$PATH
 
@@ -39,4 +41,4 @@ make clean
 make
 make install
 copy .a file to jni/armeabi-v7a
-`
+```
