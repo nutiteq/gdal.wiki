@@ -41,7 +41,7 @@ make install
 
 Generate swig bindings and wrappers
 
-1. replace [typemaps_java.i](https://raw.github.com/nutiteq/gdal/a6fd566dc4df3473983782551860876ab91e5549/gdal/swig/include/java/typemaps_java.i) as in this repo, version 0.9 tag.
+1. replace [typemaps_java.i] (https://raw.github.com/nutiteq/gdal/a6fd566dc4df3473983782551860876ab91e5549/gdal/swig/include/java/typemaps_java.i) as in this repo, version 0.9 tag. Fixes GDAL bug: http://trac.osgeo.org/gdal/ticket/5107 **Update: this might be not needed for the latest GDAL versions**
 
 2. build swig wrappers (we use .cpp versions only)
 ```
@@ -111,3 +111,5 @@ ndk-build
 ```
 
 Result: .so files in NDK project libs/armeabi folder
+
+Repeat this for other native platvorms.
