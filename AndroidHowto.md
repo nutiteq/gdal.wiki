@@ -1,14 +1,14 @@
 See http://trac.osgeo.org/gdal/wiki/BuildingForAndroid for basic instructions
 
 Versions known to work:
-* GDAL 1.10 release (tags/1.10.0)
+* GDAL 1.11 release (tags/1.11)
 * Android NDK v7c
 
 Download stuff and patch guess config
 
 ```
 git clone https://github.com/OSGeo/gdal.git
-git checkout tags/1.10.0
+git checkout tags/1.11
 cd gdal
 rm config.sub config.guess
 wget http://git.savannah.gnu.org/cgit/config.git/plain/config.sub
@@ -46,9 +46,9 @@ Generate swig bindings and wrappers
 2. build swig wrappers (we use .cpp versions only)
 ```
 cd swig
-make
+make ANDROID=yes
 cd java
-make
+make ANDROID=yes
 cd ../..
 ```
 
