@@ -41,7 +41,6 @@ make install
 
 Generate swig bindings and wrappers
 
-2. build swig wrappers (we use .cpp versions only)
 ```
 cd swig
 make ANDROID=yes
