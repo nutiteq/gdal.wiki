@@ -26,9 +26,11 @@ Build gdal. Note that gif driver did not work, so it is excluded
 CFLAGS="-mthumb" CXXFLAGS="-mthumb" LIBS="-lsupc++ -lstdc++"  ./configure --host=arm-linux-androideabi --prefix=/Users/jaak/git/gdal/gdal/external/gdal --without-gif --with-threads --with-ogr  --with-geos --with-libz=internal
 ```
 
-for multithread support edit port/cpl_config.h . Needed even if you had --with-threads above
+for multithread support edit **port/cpl_config.h** . Needed even if you had --with-threads above
+```
      /* #undef CPL_MULTIPROC_PTHREAD */
      #define CPL_MULTIPROC_PTHREAD 1
+```
 
 Following takes some time, could be an hour
 ```
