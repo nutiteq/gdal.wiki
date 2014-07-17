@@ -113,16 +113,20 @@ Result: .so files in NDK project libs/armeabi folder
 
 Repeat this for other native platvorms.
 
-## Added libraries
-Expat - needed for KML and some other drivers
+## Extra libraries
+**Expat** - needed for KML and some other drivers
+**CURL** - for online drivers (wms etc)
 
-* Download expat sources (e.g. 2.1.0 version)
+* Download expat sources (e.g. 2.1.0 version), curl sources (e.g. 7.33.0)
 * extract src, configure, make
 ```
+cd <expat dir>
 CFLAGS="-mthumb" CXXFLAGS="-mthumb" LIBS="-lsupc++ -lstdc++"  ./configure --host=arm-linux-androideabi
 make
+
 ```
 * add configuration to gdal configure:
 ```
+cd <gdal dir>
 CFLAGS="-mthumb" CXXFLAGS="-mthumb" LIBS="-lsupc++ -lstdc++"  ./configure --host=arm-linux-androideabi --prefix=/Users/jaak/git/gdal/gdal/external/gdal --without-gif --with-threads --with-ogr  --with-geos --with-libz=internal --with-expat=/Users/jaak/Downloads/gdal-curl2-ecwj2-expat/expat-2.1.0/external/expat/
 ```
