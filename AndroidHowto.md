@@ -32,6 +32,14 @@ for multithread support edit **port/cpl_config.h** . Needed even if you had --wi
      #define CPL_MULTIPROC_PTHREAD 1
 ```
 
+
+remove remapping, edit **port/cpl_virtualmem.cpp** 
+```
+-#define HAVE_5ARGS_MREMAP
++// #define HAVE_5ARGS_MREMAP
+```
+
+
 Following takes some time, could be an hour
 ```
 make
